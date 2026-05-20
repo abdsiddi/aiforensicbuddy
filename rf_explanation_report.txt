@@ -1,0 +1,263 @@
+RANDOM FOREST DIAGNOSTIC EXPLANATION REPORT
+============================================================
+Generated: 2025-12-21 14:58:32.411880
+
+MODEL OVERVIEW
+------------------------------------------------------------
+Number of trees: 100
+Tree type: Custom entropy-based Decision Trees
+Decision method: Majority voting
+
+FEATURE LIST (NORMALIZED)
+------------------------------------------------------------
+0: brightness_avg
+1: brightness_std
+2: hist_entropy
+3: edge_density
+4: optical_flow_mag
+5: frame_diff
+6: texture_normalized
+7: saturation_avg
+
+FEATURE USAGE ACROSS FOREST (IMPORTANCE PROXY)
+------------------------------------------------------------
+edge_density           →   604 uses (21.97%)
+brightness_avg         →   455 uses (16.55%)
+optical_flow_mag       →   349 uses (12.70%)
+saturation_avg         →   320 uses (11.64%)
+brightness_std         →   292 uses (10.62%)
+texture_normalized     →   275 uses (10.00%)
+hist_entropy           →   266 uses (9.68%)
+frame_diff             →   188 uses (6.84%)
+
+TREE STRUCTURE SAMPLES
+------------------------------------------------------------
+
+TREE 1
+IF hist_entropy <= 1.900840:
+  IF texture_normalized <= 0.002123:
+    IF texture_normalized <= 0.002112:
+      LEAF → predict = covered
+    ELSE (texture_normalized > 0.002112):
+      LEAF → predict = covered
+  ELSE (texture_normalized > 0.002123):
+    LEAF → predict = covered
+ELSE (hist_entropy > 1.900840):
+  IF brightness_avg <= 24.591583:
+    LEAF → predict = covered
+  ELSE (brightness_avg > 24.591583):
+    IF edge_density <= 0.020355:
+      IF frame_diff <= 0.154337:
+        IF frame_diff <= 0.040855:
+          ... (depth limit)
+        ELSE (frame_diff > 0.040855):
+          ... (depth limit)
+      ELSE (frame_diff > 0.154337):
+        LEAF → predict = blinded
+    ELSE (edge_density > 0.020355):
+      IF optical_flow_mag <= 0.006517:
+        IF brightness_avg <= 122.512159:
+          ... (depth limit)
+        ELSE (brightness_avg > 122.512159):
+          ... (depth limit)
+      ELSE (optical_flow_mag > 0.006517):
+        IF edge_density <= 0.157441:
+          ... (depth limit)
+        ELSE (edge_density > 0.157441):
+          ... (depth limit)
+
+TREE 2
+IF edge_density <= 0.001708:
+  IF edge_density <= 0.000000:
+    IF brightness_std <= 52.066088:
+      LEAF → predict = blur
+    ELSE (brightness_std > 52.066088):
+      LEAF → predict = normal
+  ELSE (edge_density > 0.000000):
+    LEAF → predict = covered
+ELSE (edge_density > 0.001708):
+  IF brightness_std <= 12.849565:
+    IF saturation_avg <= 44.896120:
+      LEAF → predict = covered
+    ELSE (saturation_avg > 44.896120):
+      LEAF → predict = normal
+  ELSE (brightness_std > 12.849565):
+    IF edge_density <= 0.020355:
+      IF edge_density <= 0.002914:
+        LEAF → predict = covered
+      ELSE (edge_density > 0.002914):
+        LEAF → predict = blinded
+    ELSE (edge_density > 0.020355):
+      IF edge_density <= 0.065240:
+        IF texture_normalized <= 0.003454:
+          ... (depth limit)
+        ELSE (texture_normalized > 0.003454):
+          ... (depth limit)
+      ELSE (edge_density > 0.065240):
+        IF optical_flow_mag <= 0.006906:
+          ... (depth limit)
+        ELSE (optical_flow_mag > 0.006906):
+          ... (depth limit)
+
+TREE 3
+IF hist_entropy <= 1.881148:
+  LEAF → predict = covered
+ELSE (hist_entropy > 1.881148):
+  IF edge_density <= 0.006072:
+    IF edge_density <= 0.000000:
+      IF optical_flow_mag <= 0.007100:
+        LEAF → predict = normal
+      ELSE (optical_flow_mag > 0.007100):
+        LEAF → predict = blur
+    ELSE (edge_density > 0.000000):
+      IF texture_normalized <= 0.029819:
+        LEAF → predict = blinded
+      ELSE (texture_normalized > 0.029819):
+        LEAF → predict = covered
+  ELSE (edge_density > 0.006072):
+    IF saturation_avg <= 55.590717:
+      IF brightness_avg <= 5.029427:
+        LEAF → predict = covered
+      ELSE (brightness_avg > 5.029427):
+        LEAF → predict = blinded
+    ELSE (saturation_avg > 55.590717):
+      IF optical_flow_mag <= 0.006281:
+        IF brightness_avg <= 122.513510:
+          ... (depth limit)
+        ELSE (brightness_avg > 122.513510):
+          ... (depth limit)
+      ELSE (optical_flow_mag > 0.006281):
+        IF edge_density <= 0.123437:
+          ... (depth limit)
+        ELSE (edge_density > 0.123437):
+          ... (depth limit)
+
+TREE 4
+IF edge_density <= 0.001712:
+  IF texture_normalized <= 0.057313:
+    LEAF → predict = covered
+  ELSE (texture_normalized > 0.057313):
+    IF optical_flow_mag <= 0.007100:
+      LEAF → predict = normal
+    ELSE (optical_flow_mag > 0.007100):
+      LEAF → predict = blur
+ELSE (edge_density > 0.001712):
+  IF hist_entropy <= 2.498454:
+    LEAF → predict = covered
+  ELSE (hist_entropy > 2.498454):
+    IF saturation_avg <= 55.948106:
+      LEAF → predict = blinded
+    ELSE (saturation_avg > 55.948106):
+      IF edge_density <= 0.023979:
+        IF brightness_avg <= 24.591583:
+          ... (depth limit)
+        ELSE (brightness_avg > 24.591583):
+          ... (depth limit)
+      ELSE (edge_density > 0.023979):
+        IF edge_density <= 0.105071:
+          ... (depth limit)
+        ELSE (edge_density > 0.105071):
+          ... (depth limit)
+
+TREE 5
+IF edge_density <= 0.001783:
+  IF brightness_std <= 27.392025:
+    LEAF → predict = covered
+  ELSE (brightness_std > 27.392025):
+    LEAF → predict = blur
+ELSE (edge_density > 0.001783):
+  IF brightness_std <= 33.201834:
+    LEAF → predict = covered
+  ELSE (brightness_std > 33.201834):
+    IF edge_density <= 0.065406:
+      IF optical_flow_mag <= 0.203672:
+        LEAF → predict = blinded
+      ELSE (optical_flow_mag > 0.203672):
+        LEAF → predict = rotation
+    ELSE (edge_density > 0.065406):
+      IF optical_flow_mag <= 0.005937:
+        IF frame_diff <= 0.115706:
+          ... (depth limit)
+        ELSE (frame_diff > 0.115706):
+          ... (depth limit)
+      ELSE (optical_flow_mag > 0.005937):
+        IF optical_flow_mag <= 0.010403:
+          ... (depth limit)
+        ELSE (optical_flow_mag > 0.010403):
+          ... (depth limit)
+
+LABEL DECISION PATTERNS (WHY LABELS OCCUR)
+------------------------------------------------------------
+
+Label: covered
+  Rule: hist_entropy <= 1.90084 AND texture_normalized <= 0.00212 AND texture_normalized <= 0.00211
+  Rule: hist_entropy <= 1.90084 AND texture_normalized <= 0.00212 AND texture_normalized > 0.00211
+  Rule: hist_entropy <= 1.90084 AND texture_normalized > 0.00212
+  Rule: hist_entropy > 1.90084 AND brightness_avg <= 24.59158
+  Rule: edge_density <= 0.00171 AND edge_density > 0.00000
+
+Label: normal
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density <= 0.02036 AND frame_diff <= 0.15434 AND frame_diff <= 0.04086
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density > 0.02036 AND optical_flow_mag <= 0.00652 AND brightness_avg <= 122.51216
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density > 0.02036 AND optical_flow_mag <= 0.00652 AND brightness_avg > 122.51216 AND texture_normalized <= 0.00219
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density > 0.02036 AND optical_flow_mag > 0.00652 AND edge_density <= 0.15744 AND optical_flow_mag <= 0.54031 AND brightness_avg > 59.45531 AND brightness_avg <= 88.12180
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density > 0.02036 AND optical_flow_mag > 0.00652 AND edge_density <= 0.15744 AND optical_flow_mag <= 0.54031 AND brightness_avg > 59.45531 AND brightness_avg > 88.12180 AND brightness_avg > 88.84572
+
+Label: blur
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density <= 0.02036 AND frame_diff <= 0.15434 AND frame_diff > 0.04086
+  Rule: edge_density <= 0.00171 AND edge_density <= 0.00000 AND brightness_std <= 52.06609
+  Rule: hist_entropy > 1.88115 AND edge_density <= 0.00607 AND edge_density <= 0.00000 AND optical_flow_mag > 0.00710
+  Rule: edge_density <= 0.00171 AND texture_normalized > 0.05731 AND optical_flow_mag > 0.00710
+  Rule: edge_density <= 0.00178 AND brightness_std > 27.39203
+
+Label: blinded
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density <= 0.02036 AND frame_diff > 0.15434
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density > 0.02036 AND optical_flow_mag > 0.00652 AND edge_density <= 0.15744 AND optical_flow_mag <= 0.54031 AND brightness_avg <= 59.45531
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density > 0.02036 AND optical_flow_mag > 0.00652 AND edge_density <= 0.15744 AND optical_flow_mag <= 0.54031 AND brightness_avg > 59.45531 AND brightness_avg > 88.12180 AND brightness_avg <= 88.84572
+  Rule: edge_density > 0.00171 AND brightness_std > 12.84957 AND edge_density <= 0.02036 AND edge_density > 0.00291
+  Rule: edge_density > 0.00171 AND brightness_std > 12.84957 AND edge_density > 0.02036 AND edge_density <= 0.06524 AND texture_normalized > 0.00345 AND brightness_avg <= 45.66780
+
+Label: freeze
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density > 0.02036 AND optical_flow_mag <= 0.00652 AND brightness_avg > 122.51216 AND texture_normalized > 0.00219
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density > 0.02036 AND optical_flow_mag > 0.00652 AND edge_density > 0.15744 AND texture_normalized > 0.00213 AND optical_flow_mag <= 0.01040 AND frame_diff <= 0.25688 AND brightness_avg > 122.54719
+  Rule: edge_density > 0.00171 AND brightness_std > 12.84957 AND edge_density > 0.02036 AND edge_density > 0.06524 AND optical_flow_mag <= 0.00691 AND brightness_avg > 122.51183
+  Rule: edge_density > 0.00171 AND brightness_std > 12.84957 AND edge_density > 0.02036 AND edge_density > 0.06524 AND optical_flow_mag > 0.00691 AND optical_flow_mag <= 0.00738
+  Rule: edge_density > 0.00171 AND brightness_std > 12.84957 AND edge_density > 0.02036 AND edge_density > 0.06524 AND optical_flow_mag > 0.00691 AND optical_flow_mag > 0.00738 AND frame_diff > 0.24505 AND optical_flow_mag > 0.01040 AND optical_flow_mag <= 0.01256 AND saturation_avg <= 73.35166
+
+Label: rotation
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density > 0.02036 AND optical_flow_mag > 0.00652 AND edge_density <= 0.15744 AND optical_flow_mag > 0.54031
+  Rule: edge_density > 0.00171 AND brightness_std > 12.84957 AND edge_density > 0.02036 AND edge_density <= 0.06524 AND texture_normalized <= 0.00345 AND brightness_std > 12.85281
+  Rule: hist_entropy > 1.88115 AND edge_density > 0.00607 AND saturation_avg > 55.59072 AND optical_flow_mag > 0.00628 AND edge_density <= 0.12344 AND frame_diff > 2.53355 AND edge_density > 0.02398 AND hist_entropy > 6.43983 AND optical_flow_mag <= 0.96205
+  Rule: hist_entropy > 1.88115 AND edge_density > 0.00607 AND saturation_avg > 55.59072 AND optical_flow_mag > 0.00628 AND edge_density <= 0.12344 AND frame_diff > 2.53355 AND edge_density > 0.02398 AND hist_entropy > 6.43983 AND optical_flow_mag > 0.96205
+  Rule: edge_density > 0.00171 AND hist_entropy > 2.49845 AND saturation_avg > 55.94811 AND edge_density > 0.02398 AND edge_density <= 0.10507 AND optical_flow_mag > 0.59431
+
+Label: cut
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density > 0.02036 AND optical_flow_mag > 0.00652 AND edge_density > 0.15744 AND texture_normalized > 0.00213 AND optical_flow_mag <= 0.01040 AND frame_diff > 0.25688 AND brightness_avg <= 117.01328
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density > 0.02036 AND optical_flow_mag > 0.00652 AND edge_density > 0.15744 AND texture_normalized > 0.00213 AND optical_flow_mag <= 0.01040 AND frame_diff > 0.25688 AND brightness_avg > 117.01328
+  Rule: hist_entropy > 1.90084 AND brightness_avg > 24.59158 AND edge_density > 0.02036 AND optical_flow_mag > 0.00652 AND edge_density > 0.15744 AND texture_normalized > 0.00213 AND optical_flow_mag > 0.01040 AND frame_diff > 0.28209 AND texture_normalized > 0.00219 AND edge_density > 0.17468 AND brightness_avg > 93.40759 AND saturation_avg > 72.94393 AND saturation_avg > 77.10995 AND saturation_avg > 78.72861 AND brightness_std > 80.37746
+  Rule: edge_density > 0.00171 AND brightness_std > 12.84957 AND edge_density > 0.02036 AND edge_density > 0.06524 AND optical_flow_mag > 0.00691 AND optical_flow_mag > 0.00738 AND frame_diff > 0.24505 AND optical_flow_mag <= 0.01040 AND hist_entropy <= 7.72300
+  Rule: hist_entropy > 1.88115 AND edge_density > 0.00607 AND saturation_avg > 55.59072 AND optical_flow_mag > 0.00628 AND edge_density > 0.12344 AND optical_flow_mag > 0.00780 AND edge_density > 0.16937 AND brightness_avg > 93.22904 AND texture_normalized > 0.00211 AND texture_normalized > 0.00216 AND texture_normalized > 0.00221 AND hist_entropy > 7.62192 AND texture_normalized > 0.00372 AND saturation_avg > 75.70386 AND brightness_std > 79.63615
+
+SAMPLE PREDICTION EXPLANATION
+------------------------------------------------------------
+Input feature vector:
+  brightness_avg: 120.5
+  brightness_std: 32.1
+  hist_entropy: 4.0
+  edge_density: 0.015
+  optical_flow_mag: 0.82
+  frame_diff: 11.5
+  texture_normalized: 0.0042
+  saturation_avg: 108.0
+
+VOTING RESULTS
+  blinded: 75 trees
+  covered: 9 trees
+  normal: 8 trees
+  rotation: 8 trees
+
+FINAL DECISION: blinded
+
+DIAGNOSTIC INTERPRETATION
+------------------------------------------------------------
+This Random Forest operates on normalized visual features, reducing camera-resolution bias. Repeated feature usage indicates strong statistical correlation rather than semantic understanding. Label decisions emerge from aggregated threshold rules learned across multiple randomized trees.

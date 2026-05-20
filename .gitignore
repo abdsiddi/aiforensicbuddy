@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# Large media (keep model + code only)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Reports & datasets (optional local artifacts)
+*_tamper_report.txt
+phone_videos/
+Test_data/
+
+# Node
+aiforensicbuddy/frontend/node_modules/
+aiforensicbuddy/frontend/dist/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# npm local SSL workaround — do not commit
+.npmrc
